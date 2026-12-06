@@ -49,16 +49,7 @@
       z-index: -2;
       background:
       linear-gradient(180deg, rgba(6, 4, 15, 0.45) 0%, rgba(11, 8, 28, 0.72) 100%),
-      url("bg.jpg") center center / cover no-repeat;
-}
-
-    .cosmos-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    linear-gradient(180deg, rgba(6, 4, 15, 0.45) 0%, rgba(11, 8, 28, 0.72) 100%),
-    url("nebula-bg.jpg") center center / cover no-repeat;
+      url("bg.jpg") center center / cover repeat;
 }
 
     .stars-layer {
@@ -164,9 +155,7 @@
       max-width: 70%;
       height: auto;
       margin: 0 auto 1.25rem;
-      display: block;
-      border-radius: 14px;
-      box-shadow: 0 0 45px rgba(168, 85, 247, 0.45);
+      mix-blend-mode: screen;
     }
 
     .hero-title {
@@ -605,16 +594,14 @@
   <header>
     <div class="nav-container">
       <a href="#top" class="brand">
-        <img src="" alt="STGZ Logo" />
-        <span class="brand-tag">&lt;STGZ&gt;</span>
+        <img src="logo.jpg" alt="STGZ Logo" />
+        <span class="brand-tag">#231 [STGZ]</span>
       </a>
       <nav>
         <ul>
           <li><a href="#top" class="active">Home</a></li>
           <li><a href="#roster">Roster</a></li>
           <li><a href="#about">About Us</a></li>
-          <li><a href="#strategy">Strategy</a></li>
-          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -622,26 +609,31 @@
 
   <!-- HERO & INTRO SECTION (EDIT TEXT BELOW ANYTIME) -->
   <section class="hero">
-    <img class="hero-logo" src="bg.jpg" alt="Starfall VOID Logo" />
+    <img class="hero-logo" src="logo2.png" alt="Starfall VOID Logo" />
     <h1 class="hero-title">STARFALL VOID</h1>
-    <div class="hero-tag">&lt;STGZ&gt;</div>
+    <div class="hero-tag">#231 [STGZ]</div>
 
     <!-- EDITABLE ALLIANCE INTRO TEXT -->
     <p class="hero-intro">
-      Welcome to Starfall VOID, a powerhouse alliance of elite commanders united under the banner of &lt;STGZ&gt;.
-      Bound by strategy, loyalty, and an unstoppable drive for victory, we are a force of 99 dedicated members with over
-      26.3 Billion total power. In the vast and unpredictable void, we conquer as one. Join us, or clear the way.
+      Welcome to Starfall VOID, a powerhouse alliance of people all around the world.<br>          
+      Bound by strategy, loyalty, and an unstoppable drive for picking treasures, we are a force of dedicated members with around
+      27 Billion total power. In the vast and unpredictable void, we conquer as one.<br>Join us, or clear the way.
     </p>
 
     <div class="stats-bar">
       <div class="stat-pill">
         <span class="label">ALLIANCE POWER:</span>
-        <span class="val">26,358,906,692</span>
+        <span class="val">27B</span>
       </div>
       <span class="stat-divider">|</span>
       <div class="stat-pill">
-        <span class="label">MEMBERS:</span>
-        <span class="val">99 / 100</span>
+        <span class="label">ALLIANCE RANK:</span>
+        <span class="val">#4</span>
+      </div>
+      <span class="stat-divider">|</span>
+      <div class="stat-pill">
+        <span class="label">LEAGUE:</span>
+        <span class="val">Diamond</span>
       </div>
       <span class="stat-divider">|</span>
       <div class="stat-pill">
@@ -671,7 +663,7 @@
         </div>
 
         <div class="leader-card">
-          <div class="role-badge">WL</div>
+          <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">Warlord</div>
             <div class="player-name">H8PANҠ 亗</div>
@@ -680,7 +672,7 @@
         </div>
 
         <div class="leader-card">
-          <div class="role-badge">RC</div>
+          <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">Recruiter</div>
             <div class="player-name">Arslann</div>
@@ -689,7 +681,7 @@
         </div>
 
         <div class="leader-card">
-          <div class="role-badge">MS</div>
+          <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">Muse</div>
             <div class="player-name">Mhunterjr</div>
@@ -698,14 +690,52 @@
         </div>
 
         <div class="leader-card">
-          <div class="role-badge">BT</div>
+          <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">Butler</div>
             <div class="player-name">Mister Flo</div>
             <div class="player-meta">Alliance Logistics</div>
           </div>
         </div>
+
+        <div class="leader-card">
+          <div class="role-badge">R4</div>
+          <div class="leader-info">
+            <div class="role-title">The GOAT</div>
+            <div class="player-name">Miky Perez</div>
+            <div class="player-meta">God of War</div>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <div class="role-badge">R4</div>
+          <div class="leader-info">
+            <div class="role-title">AI Specialist</div>
+            <div class="player-name">teajayy</div>
+            <div class="player-meta">Alliance Support</div>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <div class="role-badge">R4</div>
+          <div class="leader-info">
+            <div class="role-title">War Bear</div>
+            <div class="player-name">Orion88</div>
+            <div class="player-meta">Alliance Support</div>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <div class="role-badge">R4</div>
+          <div class="leader-info">
+            <div class="role-title">Strategist</div>
+            <div class="player-name">Kikú</div>
+            <div class="player-meta">Alliance Support</div>
+          </div>
+        </div>
+
       </div>
+
 
       <!-- ALLIANCE MEMBERS (R3, R2, R1) -->
       <div class="sub-heading">Alliance Members (R3, R2, R1)</div>
@@ -730,7 +760,7 @@
       <div id="about" class="info-box">
         <h3>ABOUT STARFALL VOID</h3>
         <p>
-          &lt;STGZ&gt; is an international, high-activity alliance built on teamwork, mutual defense, and coordinated
+          [STGZ] is an international, high-activity alliance built on teamwork, mutual defense, and coordinated
           event dominance. Whether pushing Alliance Duel scores, rallying SvS invasions, or helping members grow
           their HQs, every commander plays a vital role.
         </p>
@@ -740,24 +770,22 @@
         <h3>ALLIANCE STRATEGY &amp; RULES</h3>
         <p>
           • Active participation in Alliance Duel, Canyon Clash, and SvS battles.<br>
-          • Respect shield discipline during Kill Events and follow Warlord rally calls.<br>
+          • Respect shield discipline during Enemy Buster and follow Warlord rally calls.<br>
           • Communicate in alliance chat &amp; Discord for coordinated strikes and reinforcements.
         </p>
       </div>
 
       <div id="contact" class="info-box">
-        <h3>RECRUITMENT &amp; DIPLOMACY</h3>
+        <h3>SERVER RULES</h3>
         <p>
-          Looking to join &lt;STGZ&gt; or establish NAP / diplomatic relations? Reach out in-game to
-          <strong>Loco Von Juice</strong> (R5 Leader) or <strong>Arslann</strong> (Recruiter) with your HQ level,
-          total power, and activity schedule.
+          1) Never lose<br>2) Never forget rule n°1
         </p>
       </div>
     </section>
   </main>
 
   <footer>
-    &lt;STGZ&gt; Starfall VOID · Alliance Roster &amp; Command Portal
+    #231 [STGZ] Starfall VOID · Alliance Portal
   </footer>
 
   <a href="#top" class="back-to-top">Back to Top</a>
