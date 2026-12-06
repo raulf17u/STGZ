@@ -48,11 +48,18 @@
       inset: 0;
       z-index: -2;
       background:
-        radial-gradient(ellipse at 50% 15%, rgba(124, 58, 237, 0.35) 0%, transparent 55%),
-        radial-gradient(ellipse at 20% 45%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
-        radial-gradient(ellipse at 80% 70%, rgba(168, 85, 247, 0.22) 0%, transparent 50%),
-        linear-gradient(180deg, #06040f 0%, #0b081c 50%, #05040a 100%);
-    }
+      linear-gradient(180deg, rgba(6, 4, 15, 0.45) 0%, rgba(11, 8, 28, 0.72) 100%),
+      url("bg.jpg") center center / cover no-repeat;
+}
+
+    .cosmos-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(6, 4, 15, 0.45) 0%, rgba(11, 8, 28, 0.72) 100%),
+    url("nebula-bg.jpg") center center / cover no-repeat;
+}
 
     .stars-layer {
       position: fixed;
@@ -615,7 +622,7 @@
 
   <!-- HERO & INTRO SECTION (EDIT TEXT BELOW ANYTIME) -->
   <section class="hero">
-    <img class="hero-logo" src="" alt="Starfall VOID Logo" />
+    <img class="hero-logo" src="bg.jpg" alt="Starfall VOID Logo" />
     <h1 class="hero-title">STARFALL VOID</h1>
     <div class="hero-tag">&lt;STGZ&gt;</div>
 
