@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&lt;STGZ&gt; Starfall VOID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #070510;
+      --bg-panel: rgba(16, 14, 30, 0.85);
+      --bg-card: rgba(24, 22, 44, 0.9);
+      --bg-card-hover: rgba(38, 34, 68, 0.95);
+      --neon-purple: #a855f7;
+      --neon-violet: #7c3aed;
+      --neon-cyan: #38bdf8;
+      --gold-accent: #fbbf24;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-glow: rgba(168, 85, 247, 0.45);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Cosmic Starfield Background */
+    .cosmos-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(ellipse at 50% 15%, rgba(124, 58, 237, 0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 20% 45%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 70%, rgba(168, 85, 247, 0.22) 0%, transparent 50%),
+        linear-gradient(180deg, #06040f 0%, #0b081c 50%, #05040a 100%);
+    }
+
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        radial-gradient(1.5px 1.5px at 10% 20%, #ffffff 80%, transparent),
+        radial-gradient(1px 1px at 25% 35%, #e2e8f0 80%, transparent),
+        radial-gradient(2px 2px at 40% 12%, #c084fc 80%, transparent),
+        radial-gradient(1.2px 1.2px at 65% 28%, #ffffff 80%, transparent),
+        radial-gradient(1.8px 1.8px at 82% 18%, #38bdf8 80%, transparent),
+        radial-gradient(1px 1px at 90% 42%, #ffffff 80%, transparent),
+        radial-gradient(1.5px 1.5px at 15% 65%, #c084fc 80%, transparent),
+        radial-gradient(1px 1px at 52% 58%, #ffffff 80%, transparent),
+        radial-gradient(2px 2px at 74% 75%, #ffffff 80%, transparent),
+        radial-gradient(1.2px 1.2px at 33% 85%, #38bdf8 80%, transparent),
+        radial-gradient(1.5px 1.5px at 88% 88%, #ffffff 80%, transparent);
+      background-size: 550px 550px;
+      opacity: 0.85;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 6, 18, 0.82);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-glow);
+      box-shadow: 0 4px 24px rgba(124, 58, 237, 0.18);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand img {
+      height: 40px;
+      width: auto;
+      border-radius: 6px;
+      filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.7));
+    }
+
+    .brand-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #fff, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      padding-bottom: 0.35rem;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffffff;
+      border-bottom-color: var(--neon-purple);
+      text-shadow: 0 0 10px rgba(168, 85, 247, 0.7);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    .hero-logo {
+      width: 230px;
+      max-width: 70%;
+      height: auto;
+      margin: 0 auto 1.25rem;
+      display: block;
+      border-radius: 14px;
+      box-shadow: 0 0 45px rgba(168, 85, 247, 0.45);
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow:
+        0 0 18px rgba(168, 85, 247, 0.75),
+        0 2px 4px rgba(0, 0, 0, 0.9);
+      line-height: 1.15;
+    }
+
+    .hero-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 800;
+      color: #c084fc;
+      letter-spacing: 0.12em;
+      margin-top: 0.25rem;
+      margin-bottom: 1.25rem;
+      text-shadow: 0 0 14px rgba(168, 85, 247, 0.8);
+    }
+
+    /* Editable Intro Paragraph */
+    .hero-intro {
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      max-width: 780px;
+      margin: 0 auto 1.75rem;
+      font-weight: 500;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    .stats-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      background: rgba(18, 15, 36, 0.8);
+      border: 1px solid var(--border-glow);
+      border-radius: 999px;
+      padding: 0.55rem 1.5rem;
+      box-shadow: 0 0 25px rgba(124, 58, 237, 0.25);
+    }
+
+    .stat-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-pill span.label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-pill span.val {
+      color: var(--gold-accent);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .stat-divider {
+      color: rgba(168, 85, 247, 0.5);
+    }
+
+    /* Main Roster Container */
+    main {
+      max-width: 1280px;
+      margin: 0 auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .roster-frame {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      box-shadow:
+        0 0 40px rgba(0, 0, 0, 0.7),
+        inset 0 0 24px rgba(124, 58, 237, 0.14);
+      position: relative;
+    }
+
+    .section-banner {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-banner h2 {
+      display: inline-block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.75rem;
+      background: linear-gradient(90deg, rgba(124, 58, 237, 0.25), rgba(168, 85, 247, 0.45), rgba(124, 58, 237, 0.25));
+      border: 1px solid var(--border-glow);
+      border-radius: 6px;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+    }
+
+    .sub-heading {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      margin: 1.25rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .sub-heading::before,
+    .sub-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.5), transparent);
+    }
+
+    /* Leadership Grid */
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .leader-card {
+      background: linear-gradient(135deg, rgba(35, 28, 66, 0.95), rgba(19, 16, 38, 0.95));
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .leader-card.r5 {
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.22);
+    }
+
+    .leader-card:hover {
+      transform: translateY(-2px);
+      border-color: #c084fc;
+    }
+
+    .role-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.6);
+      color: #e9d5ff;
+    }
+
+    .leader-card.r5 .role-badge {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--gold-accent);
+      color: var(--gold-accent);
+    }
+
+    .leader-info .role-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neon-cyan);
+      font-weight: 700;
+    }
+
+    .leader-card.r5 .role-title {
+      color: var(--gold-accent);
+    }
+
+    .leader-info .player-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .leader-info .player-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Search & Filter Controls */
+    .roster-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      background: rgba(12, 10, 24, 0.65);
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: rgba(24, 22, 44, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 8px;
+      padding: 0.55rem 0.9rem;
+      color: #ffffff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--neon-purple);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.35);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      background: rgba(24, 22, 44, 0.9);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(168, 85, 247, 0.25);
+      border-color: var(--neon-purple);
+      color: #ffffff;
+    }
+
+    /* Member Cards Grid */
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .member-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.4rem;
+      transition: all 0.18s ease;
+    }
+
+    .member-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(168, 85, 247, 0.65);
+      transform: translateY(-2px);
+    }
+
+    .member-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .member-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .rank-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.42rem;
+      border-radius: 4px;
+      background: rgba(168, 85, 247, 0.22);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      flex-shrink: 0;
+    }
+
+    .rank-tag.r2 {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .rank-tag.r1 {
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      border-color: rgba(148, 163, 184, 0.35);
+    }
+
+    .member-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(10, 9, 20, 0.55);
+      padding: 0.25rem 0.5rem;
+      border-radius: 5px;
+    }
+
+    .hq-badge {
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .power-badge {
+      color: var(--gold-accent);
+      font-weight: 700;
+    }
+
+    /* Info Sections (About & Strategy) */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .info-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .info-box h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      color: #c084fc;
+      margin-bottom: 0.65rem;
+      letter-spacing: 0.06em;
+    }
+
+    .info-box p {
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 1.02rem;
+    }
+
+    /* Footer & Back to Top */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(6, 4, 15, 0.85);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: rgba(24, 22, 44, 0.92);
+      border: 1px solid var(--neon-purple);
+      color: #ffffff;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .back-to-top:hover {
+      background: var(--neon-violet);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 680px) {
+      nav ul {
+        gap: 1rem;
+        font-size: 0.92rem;
+      }
+      .roster-frame {
+        padding: 1.25rem 0.9rem;
+      }
+      .members-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="cosmos-bg"></div>
+  <div class="stars-layer"></div>
+
+  <!-- NAVIGATION BAR -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <img src="" alt="STGZ Logo" />
+        <span class="brand-tag">&lt;STGZ&gt;</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#top" class="active">Home</a></li>
+          <li><a href="#roster">Roster</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#strategy">Strategy</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO & INTRO SECTION (EDIT TEXT BELOW ANYTIME) -->
+  <section class="hero">
+    <img class="hero-logo" src="" alt="Starfall VOID Logo" />
+    <h1 class="hero-title">STARFALL VOID</h1>
+    <div class="hero-tag">&lt;STGZ&gt;</div>
+
+    <!-- EDITABLE ALLIANCE INTRO TEXT -->
+    <p class="hero-intro">
+      Welcome to Starfall VOID, a powerhouse alliance of elite commanders united under the banner of &lt;STGZ&gt;.
+      Bound by strategy, loyalty, and an unstoppable drive for victory, we are a force of 99 dedicated members with over
+      26.3 Billion total power. In the vast and unpredictable void, we conquer as one. Join us, or clear the way.
+    </p>
+
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <span class="label">ALLIANCE POWER:</span>
+        <span class="val">26,358,906,692</span>
+      </div>
+      <span class="stat-divider">|</span>
+      <div class="stat-pill">
+        <span class="label">MEMBERS:</span>
+        <span class="val">99 / 100</span>
+      </div>
+      <span class="stat-divider">|</span>
+      <div class="stat-pill">
+        <span class="label">LEADER:</span>
+        <span class="val">Loco Von Juice</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <section id="roster" class="roster-frame">
+      <div class="section-banner">
+        <h2>Members Roster</h2>
+      </div>
+
+      <!-- ALLIANCE LEADERSHIP -->
+      <div class="sub-heading">Alliance Leadership</div>
+      <div class="leadership-grid">
+        <div class="leader-card r5">
+          <div class="role-badge">R5</div>
+          <div class="leader-info">
+            <div class="role-title">Alliance Leader</div>
+            <div class="player-name">Loco Von Juice</div>
+            <div class="player-meta">HQ 35 · 306.6M Power</div>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <div class="role-badge">WL</div>
+          <div class="leader-info">
+            <div class="role-title">Warlord</div>
+            <div class="player-name">H8PANҠ 亗</div>
+            <div class="player-meta">Combat Command</div>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <div class="role-badge">RC</div>
+          <div class="leader-info">
+            <div class="role-title">Recruiter</div>
+            <div class="player-name">Arslann</div>
+            <div class="player-meta">Alliance Recruitment</div>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <div class="role-badge">MS</div>
+          <div class="leader-info">
+            <div class="role-title">Muse</div>
+            <div class="player-name">Mhunterjr</div>
+            <div class="player-meta">Alliance Officer</div>
+          </div>
+        </div>
+
+        <div class="leader-card">
+          <div class="role-badge">BT</div>
+          <div class="leader-info">
+            <div class="role-title">Butler</div>
+            <div class="player-name">Mister Flo</div>
+            <div class="player-meta">Alliance Logistics</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALLIANCE MEMBERS (R3, R2, R1) -->
+      <div class="sub-heading">Alliance Members (R3, R2, R1)</div>
+
+      <div class="roster-controls">
+        <div class="search-box">
+          <input type="text" id="memberSearch" placeholder="Search commander by name..." />
+        </div>
+        <div class="filter-pills">
+          <button class="filter-btn active" data-rank="ALL">All (<span id="count-all">0</span>)</button>
+          <button class="filter-btn" data-rank="R3">R3 (<span id="count-r3">0</span>)</button>
+          <button class="filter-btn" data-rank="R2">R2 (<span id="count-r2">0</span>)</button>
+          <button class="filter-btn" data-rank="R1">R1 (<span id="count-r1">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="membersGrid" class="members-grid"></div>
+    </section>
+
+    <!-- EDITABLE ABOUT & STRATEGY SECTIONS -->
+    <section class="info-grid">
+      <div id="about" class="info-box">
+        <h3>ABOUT STARFALL VOID</h3>
+        <p>
+          &lt;STGZ&gt; is an international, high-activity alliance built on teamwork, mutual defense, and coordinated
+          event dominance. Whether pushing Alliance Duel scores, rallying SvS invasions, or helping members grow
+          their HQs, every commander plays a vital role.
+        </p>
+      </div>
+
+      <div id="strategy" class="info-box">
+        <h3>ALLIANCE STRATEGY &amp; RULES</h3>
+        <p>
+          • Active participation in Alliance Duel, Canyon Clash, and SvS battles.<br>
+          • Respect shield discipline during Kill Events and follow Warlord rally calls.<br>
+          • Communicate in alliance chat &amp; Discord for coordinated strikes and reinforcements.
+        </p>
+      </div>
+
+      <div id="contact" class="info-box">
+        <h3>RECRUITMENT &amp; DIPLOMACY</h3>
+        <p>
+          Looking to join &lt;STGZ&gt; or establish NAP / diplomatic relations? Reach out in-game to
+          <strong>Loco Von Juice</strong> (R5 Leader) or <strong>Arslann</strong> (Recruiter) with your HQ level,
+          total power, and activity schedule.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &lt;STGZ&gt; Starfall VOID · Alliance Roster &amp; Command Portal
+  </footer>
+
+  <a href="#top" class="back-to-top">Back to Top</a>
+
+  <!-- EASY-TO-EDIT ROSTER DATA ARRAY -->
+  <script>
+    // =========================================================================
+    // EDIT MEMBERS HERE: Add, remove, or update any member object in this list!
+    // Format: { name: "PlayerName", rank: "R3", hq: 35, power: "300.0M" }
+    // =========================================================================
+    const ALLIANCE_MEMBERS = [
+      // --- R3 MEMBERS (77) ---
+      { name: "RF-17", rank: "R3", hq: 35, power: "303.8M" },
+      { name: "p3ng", rank: "R3", hq: 33, power: "297.2M" },
+      { name: "Graf Draculex", rank: "R3", hq: 34, power: "284.0M" },
+      { name: "Uncle-Naples", rank: "R3", hq: 35, power: "281.1M" },
+      { name: "rick25", rank: "R3", hq: 34, power: "280.2M" },
+      { name: "BonafideBAIT", rank: "R3", hq: 33, power: "276.1M" },
+      { name: "Warrior021", rank: "R3", hq: 34, power: "247.9M" },
+      { name: "Diablo Lucifer", rank: "R3", hq: 33, power: "245.3M" },
+      { name: "totti05", rank: "R3", hq: 31, power: "244.5M" },
+      { name: "X-fattore 4 0", rank: "R3", hq: 32, power: "225.3M" },
+      { name: "UserFPS", rank: "R3", hq: 32, power: "223.3M" },
+      { name: "Mardero", rank: "R3", hq: 32, power: "198.3M" },
+      { name: "SwampDonkeys", rank: "R3", hq: 34, power: "299.5M" },
+      { name: "Kiss Weng", rank: "R3", hq: 34, power: "332.2M" },
+      { name: "ColonelA99", rank: "R3", hq: 33, power: "272.9M" },
+      { name: "E1Patron", rank: "R3", hq: 33, power: "202.6M" },
+      { name: "SamOrWhat", rank: "R3", hq: 35, power: "295.9M" },
+      { name: "Gio Hunter", rank: "R3", hq: 35, power: "329.7M" },
+      { name: "HuevitoFPS", rank: "R3", hq: 35, power: "259.3M" },
+      { name: "BaddieHarw", rank: "R3", hq: 35, power: "269.5M" },
+      { name: "Rick371", rank: "R3", hq: 34, power: "264.0M" },
+      { name: "Homer Simpson 6", rank: "R3", hq: 33, power: "260.7M" },
+      { name: "Yhosss", rank: "R3", hq: 33, power: "274.8M" },
+      { name: "CHICHIKO10", rank: "R3", hq: 34, power: "223.9M" },
+      { name: "gabrielle23", rank: "R3", hq: 33, power: "302.9M" },
+      { name: "Niotre", rank: "R3", hq: 34, power: "260.1M" },
+      { name: "TheDuch3ss", rank: "R3", hq: 32, power: "263.0M" },
+      { name: "「 G A M E 」", rank: "R3", hq: 33, power: "272.8M" },
+      { name: "Kenny-G", rank: "R3", hq: 31, power: "217.4M" },
+      { name: "HΣLIØϟ", rank: "R3", hq: 35, power: "333.9M" },
+      { name: "SueVL", rank: "R3", hq: 34, power: "302.0M" },
+      { name: "AshbornX", rank: "R3", hq: 34, power: "130.1M" },
+      { name: "abo emad", rank: "R3", hq: 31, power: "259.5M" },
+      { name: "Martwyanee", rank: "R3", hq: 32, power: "213.7M" },
+      { name: "Dangerous Killa", rank: "R3", hq: 34, power: "305.3M" },
+      { name: "Beppu Onsen", rank: "R3", hq: 35, power: "327.0M" },
+      { name: "Coco Plays", rank: "R3", hq: 35, power: "244.8M" },
+      { name: "Eve Hyun", rank: "R3", hq: 34, power: "228.6M" },
+      { name: "LuisCarrasquill", rank: "R3", hq: 33, power: "350.3M" },
+      { name: "PyrE", rank: "R3", hq: 35, power: "289.2M" },
+      { name: "mornïngstär69", rank: "R3", hq: 34, power: "277.0M" },
+      { name: "Mad Venom", rank: "R3", hq: 33, power: "293.9M" },
+      { name: "GBDeathDealer81", rank: "R3", hq: 32, power: "278.3M" },
+      { name: "worand", rank: "R3", hq: 33, power: "179.9M" },
+      { name: "New name •", rank: "R3", hq: 35, power: "243.1M" },
+      { name: "Fur-B", rank: "R3", hq: 34, power: "265.1M" },
+      { name: "TuranAZe", rank: "R3", hq: 34, power: "281.3M" },
+      { name: "Fata Morgana", rank: "R3", hq: 34, power: "286.5M" },
+      { name: "realnils", rank: "R3", hq: 33, power: "218.0M" },
+      { name: "-Link-", rank: "R3", hq: 34, power: "301.2M" },
+      { name: "HolyHandGrenade", rank: "R3", hq: 33, power: "220.8M" },
+      { name: "Niall-11", rank: "R3", hq: 31, power: "207.3M" },
+      { name: "Kratos 1988", rank: "R3", hq: 33, power: "214.9M" },
+      { name: "SERGIOLOKO", rank: "R3", hq: 35, power: "282.4M" },
+      { name: "BlackRavn", rank: "R3", hq: 32, power: "254.2M" },
+      { name: "꧁Pınкʏ꧂", rank: "R3", hq: 35, power: "318.7M" },
+      { name: "NICO LE GAULOIS", rank: "R3", hq: 34, power: "278.9M" },
+      { name: "Sanji94", rank: "R3", hq: 34, power: "302.1M" },
+      { name: "p1ng", rank: "R3", hq: 35, power: "301.9M" },
+      { name: "sniper 786", rank: "R3", hq: 32, power: "299.4M" },
+      { name: "Djiip", rank: "R3", hq: 31, power: "301.6M" },
+      { name: "Starlord78", rank: "R3", hq: 34, power: "301.0M" },
+      { name: "Kiliham", rank: "R3", hq: 35, power: "300.2M" },
+      { name: "Salfuman", rank: "R3", hq: 34, power: "191.9M" },
+      { name: "Läura", rank: "R3", hq: 33, power: "262.9M" },
+      { name: "GromLSD", rank: "R3", hq: 33, power: "272.2M" },
+      { name: "Claraaa Bella", rank: "R3", hq: 32, power: "271.3M" },
+      { name: "ƦoNiķ", rank: "R3", hq: 33, power: "291.7M" },
+      { name: "Decurion", rank: "R3", hq: 31, power: "300.8M" },
+      { name: "Zio Totò", rank: "R3", hq: 33, power: "236.9M" },
+      { name: "NoDo", rank: "R3", hq: 34, power: "264.1M" },
+      { name: "Jenny馬話多", rank: "R3", hq: 35, power: "245.4M" },
+      { name: "ZahyOne", rank: "R3", hq: 31, power: "260.3M" },
+      { name: "Aheye G", rank: "R3", hq: 31, power: "205.7M" },
+      { name: "Pleto", rank: "R3", hq: 33, power: "235.1M" },
+      { name: "ŔĐX", rank: "R3", hq: 35, power: "255.9M" },
+      { name: "--ARES--", rank: "R3", hq: 34, power: "296.4M" },
+
+      // --- R2 MEMBERS (11) ---
+      { name: "ViperTrek", rank: "R2", hq: 32, power: "178.5M" },
+      { name: "TXFF", rank: "R2", hq: 31, power: "228.3M" },
+      { name: "Arpit121001", rank: "R2", hq: 31, power: "235.0M" },
+      { name: "Sssssstar", rank: "R2", hq: 32, power: "231.0M" },
+      { name: "hmmy", rank: "R2", hq: 30, power: "200.2M" },
+      { name: "亗 MAϟ-NY Ψ", rank: "R2", hq: 34, power: "307.3M" },
+      { name: "Audball", rank: "R2", hq: 32, power: "194.1M" },
+      { name: "Wassim El-Rif", rank: "R2", hq: 31, power: "200.8M" },
+      { name: "Scorp’ s M1A1", rank: "R2", hq: 33, power: "290.3M" },
+      { name: "Mich13", rank: "R2", hq: 32, power: "271.6M" },
+      { name: "ROCKY", rank: "R2", hq: 31, power: "209.0M" },
+
+      // --- R1 MEMBERS (2) ---
+      { name: "near my heart", rank: "R1", hq: 34, power: "224.2M" },
+      { name: "Big Guns", rank: "R1", hq: 32, power: "258.4M" }
+    ];
+
+    const grid = document.getElementById("membersGrid");
+    const searchInput = document.getElementById("memberSearch");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+
+    let activeRank = "ALL";
+
+    function updateCounts() {
+      document.getElementById("count-all").textContent = ALLIANCE_MEMBERS.length;
+      document.getElementById("count-r3").textContent = ALLIANCE_MEMBERS.filter(m => m.rank === "R3").length;
+      document.getElementById("count-r2").textContent = ALLIANCE_MEMBERS.filter(m => m.rank === "R2").length;
+      document.getElementById("count-r1").textContent = ALLIANCE_MEMBERS.filter(m => m.rank === "R1").length;
+    }
+
+    function renderMembers() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = ALLIANCE_MEMBERS.filter(member => {
+        const matchesRank = activeRank === "ALL" || member.rank === activeRank;
+        const matchesSearch = member.name.toLowerCase().includes(query);
+        return matchesRank && matchesSearch;
+      });
+
+      grid.innerHTML = filtered.map(member => `
+        <div class="member-card">
+          <div class="member-top">
+            <div class="member-name" title="${member.name}">${member.name}</div>
+            <span class="rank-tag ${member.rank.toLowerCase()}">${member.rank}</span>
+          </div>
+          <div class="member-stats">
+            <span class="hq-badge">HQ ${member.hq}</span>
+            <span class="power-badge">${member.power}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    searchInput.addEventListener("input", renderMembers);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRank = btn.dataset.rank;
+        renderMembers();
+      });
+    });
+
+    updateCounts();
+    renderMembers();
+  </script>
+</body>
+</html>
