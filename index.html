@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>#231 [STGZ] Starfall VOID</title>
+  <title>&lt;STGZ&gt; Starfall VOID</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -450,6 +450,28 @@
       transform: translateY(-2px);
     }
 
+    /* Member and leader cards are links to the member profile page */
+    a.member-card,
+    a.leader-card {
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    a.member-card:focus-visible,
+    a.leader-card:focus-visible {
+      outline: 2px solid var(--neon-purple);
+      outline-offset: 2px;
+    }
+
+    .load-error {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 2rem 1rem;
+      font-size: 1.05rem;
+    }
+
     .member-top {
       display: flex;
       justify-content: space-between;
@@ -601,7 +623,7 @@
         <ul>
           <li><a href="#top" class="active">Home</a></li>
           <li><a href="#roster">Roster</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="#about">About Us</a></li>
         </ul>
       </nav>
     </div>
@@ -650,89 +672,89 @@
         <h2>Members Roster</h2>
       </div>
 
-      <!-- ALLIANCE LEADERSHIP -->
+      <!-- ALLIANCE LEADERSHIP (cards link to their profiles in members.json, ids 91-99) -->
       <div class="sub-heading">Alliance Leadership</div>
       <div class="leadership-grid">
-        <div class="leader-card r5">
+        <a class="leader-card r5" href="member.html?id=91">
           <div class="role-badge">R5</div>
           <div class="leader-info">
             <div class="role-title">Alliance Leader</div>
             <div class="player-name">Loco Von Juice</div>
             <div class="player-meta">HQ 35 · 306.6M Power</div>
           </div>
-        </div>
+        </a>
 
-        <div class="leader-card">
+        <a class="leader-card" href="member.html?id=92">
           <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">Warlord</div>
             <div class="player-name">H8PANҠ 亗</div>
             <div class="player-meta">Combat Command</div>
           </div>
-        </div>
+        </a>
 
-        <div class="leader-card">
+        <a class="leader-card" href="member.html?id=93">
           <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">Recruiter</div>
             <div class="player-name">Arslann</div>
             <div class="player-meta">Alliance Recruitment</div>
           </div>
-        </div>
+        </a>
 
-        <div class="leader-card">
+        <a class="leader-card" href="member.html?id=94">
           <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">Muse</div>
             <div class="player-name">Mhunterjr</div>
             <div class="player-meta">Alliance Officer</div>
           </div>
-        </div>
+        </a>
 
-        <div class="leader-card">
+        <a class="leader-card" href="member.html?id=95">
           <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">Butler</div>
             <div class="player-name">Mister Flo</div>
             <div class="player-meta">Alliance Logistics</div>
           </div>
-        </div>
+        </a>
 
-        <div class="leader-card">
+        <a class="leader-card" href="member.html?id=96">
           <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">The GOAT</div>
             <div class="player-name">Miky Perez</div>
             <div class="player-meta">God of War</div>
           </div>
-        </div>
+        </a>
 
-        <div class="leader-card">
+        <a class="leader-card" href="member.html?id=97">
           <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">AI Specialist</div>
             <div class="player-name">teajayy</div>
             <div class="player-meta">Alliance Support</div>
           </div>
-        </div>
+        </a>
 
-        <div class="leader-card">
+        <a class="leader-card" href="member.html?id=98">
           <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">War Bear</div>
             <div class="player-name">Orion88</div>
             <div class="player-meta">Alliance Support</div>
           </div>
-        </div>
+        </a>
 
-        <div class="leader-card">
+        <a class="leader-card" href="member.html?id=99">
           <div class="role-badge">R4</div>
           <div class="leader-info">
             <div class="role-title">Strategist</div>
             <div class="player-name">Kikú</div>
             <div class="player-meta">Alliance Support</div>
           </div>
-        </div>
+        </a>
 
       </div>
 
@@ -790,109 +812,14 @@
 
   <a href="#top" class="back-to-top">Back to Top</a>
 
-  <!-- EASY-TO-EDIT ROSTER DATA ARRAY -->
+  <!-- MEMBER LIST DATA LIVES IN members.json (shared with member.html) -->
   <script>
     // =========================================================================
-    // EDIT MEMBERS HERE: Add, remove, or update any member object in this list!
-    // Format: { name: "PlayerName", rank: "R3", hq: 35, power: "300.0M" }
+    // Member data is loaded from members.json — edit that file to add,
+    // remove, or update members. The profile page (member.html) uses the
+    // same source, so both pages always stay in sync.
     // =========================================================================
-    const ALLIANCE_MEMBERS = [
-      // --- R3 MEMBERS (77) ---
-      { name: "RF-17", rank: "R3", hq: 35, power: "303.8M" },
-      { name: "p3ng", rank: "R3", hq: 33, power: "297.2M" },
-      { name: "Graf Draculex", rank: "R3", hq: 34, power: "284.0M" },
-      { name: "Uncle-Naples", rank: "R3", hq: 35, power: "281.1M" },
-      { name: "rick25", rank: "R3", hq: 34, power: "280.2M" },
-      { name: "BonafideBAIT", rank: "R3", hq: 33, power: "276.1M" },
-      { name: "Warrior021", rank: "R3", hq: 34, power: "247.9M" },
-      { name: "Diablo Lucifer", rank: "R3", hq: 33, power: "245.3M" },
-      { name: "totti05", rank: "R3", hq: 31, power: "244.5M" },
-      { name: "X-fattore 4 0", rank: "R3", hq: 32, power: "225.3M" },
-      { name: "UserFPS", rank: "R3", hq: 32, power: "223.3M" },
-      { name: "Mardero", rank: "R3", hq: 32, power: "198.3M" },
-      { name: "SwampDonkeys", rank: "R3", hq: 34, power: "299.5M" },
-      { name: "Kiss Weng", rank: "R3", hq: 34, power: "332.2M" },
-      { name: "ColonelA99", rank: "R3", hq: 33, power: "272.9M" },
-      { name: "E1Patron", rank: "R3", hq: 33, power: "202.6M" },
-      { name: "SamOrWhat", rank: "R3", hq: 35, power: "295.9M" },
-      { name: "Gio Hunter", rank: "R3", hq: 35, power: "329.7M" },
-      { name: "HuevitoFPS", rank: "R3", hq: 35, power: "259.3M" },
-      { name: "BaddieHarw", rank: "R3", hq: 35, power: "269.5M" },
-      { name: "Rick371", rank: "R3", hq: 34, power: "264.0M" },
-      { name: "Homer Simpson 6", rank: "R3", hq: 33, power: "260.7M" },
-      { name: "Yhosss", rank: "R3", hq: 33, power: "274.8M" },
-      { name: "CHICHIKO10", rank: "R3", hq: 34, power: "223.9M" },
-      { name: "gabrielle23", rank: "R3", hq: 33, power: "302.9M" },
-      { name: "Niotre", rank: "R3", hq: 34, power: "260.1M" },
-      { name: "TheDuch3ss", rank: "R3", hq: 32, power: "263.0M" },
-      { name: "「 G A M E 」", rank: "R3", hq: 33, power: "272.8M" },
-      { name: "Kenny-G", rank: "R3", hq: 31, power: "217.4M" },
-      { name: "HΣLIØϟ", rank: "R3", hq: 35, power: "333.9M" },
-      { name: "SueVL", rank: "R3", hq: 34, power: "302.0M" },
-      { name: "AshbornX", rank: "R3", hq: 34, power: "130.1M" },
-      { name: "abo emad", rank: "R3", hq: 31, power: "259.5M" },
-      { name: "Martwyanee", rank: "R3", hq: 32, power: "213.7M" },
-      { name: "Dangerous Killa", rank: "R3", hq: 34, power: "305.3M" },
-      { name: "Beppu Onsen", rank: "R3", hq: 35, power: "327.0M" },
-      { name: "Coco Plays", rank: "R3", hq: 35, power: "244.8M" },
-      { name: "Eve Hyun", rank: "R3", hq: 34, power: "228.6M" },
-      { name: "LuisCarrasquill", rank: "R3", hq: 33, power: "350.3M" },
-      { name: "PyrE", rank: "R3", hq: 35, power: "289.2M" },
-      { name: "mornïngstär69", rank: "R3", hq: 34, power: "277.0M" },
-      { name: "Mad Venom", rank: "R3", hq: 33, power: "293.9M" },
-      { name: "GBDeathDealer81", rank: "R3", hq: 32, power: "278.3M" },
-      { name: "worand", rank: "R3", hq: 33, power: "179.9M" },
-      { name: "New name •", rank: "R3", hq: 35, power: "243.1M" },
-      { name: "Fur-B", rank: "R3", hq: 34, power: "265.1M" },
-      { name: "TuranAZe", rank: "R3", hq: 34, power: "281.3M" },
-      { name: "Fata Morgana", rank: "R3", hq: 34, power: "286.5M" },
-      { name: "realnils", rank: "R3", hq: 33, power: "218.0M" },
-      { name: "-Link-", rank: "R3", hq: 34, power: "301.2M" },
-      { name: "HolyHandGrenade", rank: "R3", hq: 33, power: "220.8M" },
-      { name: "Niall-11", rank: "R3", hq: 31, power: "207.3M" },
-      { name: "Kratos 1988", rank: "R3", hq: 33, power: "214.9M" },
-      { name: "SERGIOLOKO", rank: "R3", hq: 35, power: "282.4M" },
-      { name: "BlackRavn", rank: "R3", hq: 32, power: "254.2M" },
-      { name: "꧁Pınкʏ꧂", rank: "R3", hq: 35, power: "318.7M" },
-      { name: "NICO LE GAULOIS", rank: "R3", hq: 34, power: "278.9M" },
-      { name: "Sanji94", rank: "R3", hq: 34, power: "302.1M" },
-      { name: "p1ng", rank: "R3", hq: 35, power: "301.9M" },
-      { name: "sniper 786", rank: "R3", hq: 32, power: "299.4M" },
-      { name: "Djiip", rank: "R3", hq: 31, power: "301.6M" },
-      { name: "Starlord78", rank: "R3", hq: 34, power: "301.0M" },
-      { name: "Kiliham", rank: "R3", hq: 35, power: "300.2M" },
-      { name: "Salfuman", rank: "R3", hq: 34, power: "191.9M" },
-      { name: "Läura", rank: "R3", hq: 33, power: "262.9M" },
-      { name: "GromLSD", rank: "R3", hq: 33, power: "272.2M" },
-      { name: "Claraaa Bella", rank: "R3", hq: 32, power: "271.3M" },
-      { name: "ƦoNiķ", rank: "R3", hq: 33, power: "291.7M" },
-      { name: "Decurion", rank: "R3", hq: 31, power: "300.8M" },
-      { name: "Zio Totò", rank: "R3", hq: 33, power: "236.9M" },
-      { name: "NoDo", rank: "R3", hq: 34, power: "264.1M" },
-      { name: "Jenny馬話多", rank: "R3", hq: 35, power: "245.4M" },
-      { name: "ZahyOne", rank: "R3", hq: 31, power: "260.3M" },
-      { name: "Aheye G", rank: "R3", hq: 31, power: "205.7M" },
-      { name: "Pleto", rank: "R3", hq: 33, power: "235.1M" },
-      { name: "ŔĐX", rank: "R3", hq: 35, power: "255.9M" },
-      { name: "--ARES--", rank: "R3", hq: 34, power: "296.4M" },
-
-      // --- R2 MEMBERS (11) ---
-      { name: "ViperTrek", rank: "R2", hq: 32, power: "178.5M" },
-      { name: "TXFF", rank: "R2", hq: 31, power: "228.3M" },
-      { name: "Arpit121001", rank: "R2", hq: 31, power: "235.0M" },
-      { name: "Sssssstar", rank: "R2", hq: 32, power: "231.0M" },
-      { name: "hmmy", rank: "R2", hq: 30, power: "200.2M" },
-      { name: "亗 MAϟ-NY Ψ", rank: "R2", hq: 34, power: "307.3M" },
-      { name: "Audball", rank: "R2", hq: 32, power: "194.1M" },
-      { name: "Wassim El-Rif", rank: "R2", hq: 31, power: "200.8M" },
-      { name: "Scorp’ s M1A1", rank: "R2", hq: 33, power: "290.3M" },
-      { name: "Mich13", rank: "R2", hq: 32, power: "271.6M" },
-      { name: "ROCKY", rank: "R2", hq: 31, power: "209.0M" },
-
-      // --- R1 MEMBERS (2) ---
-      { name: "near my heart", rank: "R1", hq: 34, power: "224.2M" },
-      { name: "Big Guns", rank: "R1", hq: 32, power: "258.4M" }
-    ];
+    let ALLIANCE_MEMBERS = [];
 
     const grid = document.getElementById("membersGrid");
     const searchInput = document.getElementById("memberSearch");
@@ -900,23 +827,29 @@
 
     let activeRank = "ALL";
 
+    // R5/R4 leadership has its own section above, so the grid below
+    // only lists R3/R2/R1 members.
+    const isGridMember = m => m.rank !== "R5" && m.rank !== "R4";
+
     function updateCounts() {
-      document.getElementById("count-all").textContent = ALLIANCE_MEMBERS.length;
-      document.getElementById("count-r3").textContent = ALLIANCE_MEMBERS.filter(m => m.rank === "R3").length;
-      document.getElementById("count-r2").textContent = ALLIANCE_MEMBERS.filter(m => m.rank === "R2").length;
-      document.getElementById("count-r1").textContent = ALLIANCE_MEMBERS.filter(m => m.rank === "R1").length;
+      const roster = ALLIANCE_MEMBERS.filter(isGridMember);
+      document.getElementById("count-all").textContent = roster.length;
+      document.getElementById("count-r3").textContent = roster.filter(m => m.rank === "R3").length;
+      document.getElementById("count-r2").textContent = roster.filter(m => m.rank === "R2").length;
+      document.getElementById("count-r1").textContent = roster.filter(m => m.rank === "R1").length;
     }
 
     function renderMembers() {
       const query = searchInput.value.trim().toLowerCase();
       const filtered = ALLIANCE_MEMBERS.filter(member => {
+        if (!isGridMember(member)) return false;
         const matchesRank = activeRank === "ALL" || member.rank === activeRank;
         const matchesSearch = member.name.toLowerCase().includes(query);
         return matchesRank && matchesSearch;
       });
 
       grid.innerHTML = filtered.map(member => `
-        <div class="member-card">
+        <a class="member-card" href="member.html?id=${member.id}">
           <div class="member-top">
             <div class="member-name" title="${member.name}">${member.name}</div>
             <span class="rank-tag ${member.rank.toLowerCase()}">${member.rank}</span>
@@ -925,8 +858,23 @@
             <span class="hq-badge">HQ ${member.hq}</span>
             <span class="power-badge">${member.power}</span>
           </div>
-        </div>
+        </a>
       `).join("");
+    }
+
+    async function loadMembers() {
+      try {
+        const response = await fetch("members.json");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        ALLIANCE_MEMBERS = await response.json();
+      } catch (err) {
+        grid.innerHTML = '<p class="load-error">Could not load members.json (' + err.message +
+          "). Browsers block loading local JSON when a page is opened directly from disk, " +
+          "so serve the STGZ folder through a local web server.</p>";
+        return;
+      }
+      updateCounts();
+      renderMembers();
     }
 
     searchInput.addEventListener("input", renderMembers);
@@ -940,8 +888,7 @@
       });
     });
 
-    updateCounts();
-    renderMembers();
+    loadMembers();
   </script>
 </body>
 </html>
